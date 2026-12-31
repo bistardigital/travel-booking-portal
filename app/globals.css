@@ -1,0 +1,250 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+:root,
+[data-theme="teal"] {
+  --background: hsl(0 0% 100%);
+  --secondary-cream: hsl(30 35% 96%);
+  --muted-surface: hsl(30 25% 95%);
+  --foreground: hsl(178 35% 12%);
+  --muted-foreground: hsl(178 10% 38%);
+  --border-warm: hsl(30 20% 88%);
+
+  --teal: hsl(178 65% 28%);
+  --teal-light: hsl(178 70% 38%);
+  --teal-dark: hsl(178 75% 18%);
+
+  --orange: hsl(22 95% 54%);
+  --orange-light: hsl(30 100% 64%);
+  --orange-dark: hsl(18 90% 46%);
+
+  --charcoal: hsl(178 40% 10%);
+  --charcoal-light: hsl(178 30% 18%);
+
+  --radius-base: 0.875rem;
+  --shadow-soft: 0 2px 12px hsl(178 40% 10% / 0.06);
+  --shadow-elevated: 0 20px 56px hsl(178 40% 10% / 0.16);
+  --shadow-teal: 0 8px 24px hsl(178 65% 28% / 0.25);
+  --shadow-gold: 0 8px 24px hsl(22 95% 54% / 0.30);
+}
+
+[data-theme="navy"] {
+  --foreground: hsl(224 38% 13%);
+  --muted-foreground: hsl(224 12% 38%);
+  --secondary-cream: hsl(220 35% 96%);
+  --muted-surface: hsl(220 28% 94%);
+  --border-warm: hsl(220 20% 87%);
+
+  --teal: hsl(222 62% 32%);
+  --teal-light: hsl(222 68% 44%);
+  --teal-dark: hsl(224 72% 20%);
+
+  --orange: hsl(38 92% 50%);
+  --orange-light: hsl(44 96% 62%);
+  --orange-dark: hsl(32 90% 42%);
+
+  --charcoal: hsl(224 45% 11%);
+  --charcoal-light: hsl(222 35% 18%);
+
+  --shadow-teal: 0 8px 24px hsl(222 62% 32% / 0.25);
+  --shadow-gold: 0 8px 24px hsl(38 92% 50% / 0.30);
+}
+
+[data-theme="emerald"] {
+  --foreground: hsl(162 35% 12%);
+  --muted-foreground: hsl(162 12% 36%);
+  --secondary-cream: hsl(44 38% 96%);
+  --muted-surface: hsl(42 28% 94%);
+  --border-warm: hsl(40 20% 86%);
+
+  --teal: hsl(158 64% 26%);
+  --teal-light: hsl(158 62% 36%);
+  --teal-dark: hsl(160 72% 17%);
+
+  --orange: hsl(40 88% 48%);
+  --orange-light: hsl(46 95% 60%);
+  --orange-dark: hsl(35 88% 40%);
+
+  --charcoal: hsl(162 42% 10%);
+  --charcoal-light: hsl(160 32% 17%);
+
+  --shadow-teal: 0 8px 24px hsl(158 64% 26% / 0.25);
+  --shadow-gold: 0 8px 24px hsl(40 88% 48% / 0.30);
+}
+
+[data-theme="indigo"] {
+  --foreground: hsl(244 32% 14%);
+  --muted-foreground: hsl(244 12% 40%);
+  --secondary-cream: hsl(240 35% 97%);
+  --muted-surface: hsl(240 28% 95%);
+  --border-warm: hsl(240 20% 88%);
+
+  --teal: hsl(245 58% 42%);
+  --teal-light: hsl(248 68% 54%);
+  --teal-dark: hsl(244 64% 28%);
+
+  --orange: hsl(12 90% 56%);
+  --orange-light: hsl(18 96% 66%);
+  --orange-dark: hsl(8 86% 46%);
+
+  --charcoal: hsl(244 42% 12%);
+  --charcoal-light: hsl(244 32% 20%);
+
+  --shadow-teal: 0 8px 24px hsl(245 58% 42% / 0.25);
+  --shadow-gold: 0 8px 24px hsl(12 90% 56% / 0.30);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 96px;
+  }
+
+  body {
+    font-family: var(--font-body), var(--font-bengali), sans-serif;
+    background-color: var(--background);
+    color: var(--foreground);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-heading), var(--font-bengali), sans-serif;
+  }
+}
+
+.bg-secondary-cream {
+  background-color: var(--secondary-cream);
+}
+
+.bg-charcoal {
+  background-color: var(--charcoal);
+}
+
+.bg-gradient-teal {
+  background: linear-gradient(
+    135deg,
+    var(--teal-dark) 0%,
+    var(--teal) 55%,
+    var(--teal-light) 100%
+  );
+}
+
+.bg-gradient-dark {
+  background: linear-gradient(
+    135deg,
+    var(--charcoal) 0%,
+    var(--teal-dark) 55%,
+    var(--charcoal-light) 100%
+  );
+}
+
+.bg-gradient-brand {
+  background: linear-gradient(
+    135deg,
+    var(--teal-dark) 0%,
+    var(--teal) 55%,
+    var(--orange) 100%
+  );
+}
+
+.bg-gradient-sunset {
+  background: linear-gradient(
+    135deg,
+    var(--orange-light) 0%,
+    var(--orange) 50%,
+    var(--orange-dark) 100%
+  );
+}
+
+.text-gradient-brand {
+  background: linear-gradient(
+    135deg,
+    var(--teal-dark) 0%,
+    var(--teal) 48%,
+    var(--orange) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.shadow-soft {
+  box-shadow: var(--shadow-soft);
+}
+
+.shadow-elevated {
+  box-shadow: var(--shadow-elevated);
+}
+
+.shadow-teal {
+  box-shadow: var(--shadow-teal);
+}
+
+.shadow-gold {
+  box-shadow: var(--shadow-gold);
+}
+
+.pattern-dots {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Native <dialog> modal scroll containment & backdrop (Modern Web Guidance) */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgba(15, 23, 35, 0.76);
+  backdrop-filter: blur(4px);
+}
+
+/* Progressive enhancement scroll-driven entry animations (Modern Web Guidance) */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes section-reveal {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .scroll-reveal {
+      animation: section-reveal auto linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
+}
+
+/* Clean horizontal scrollbar hide for filter pill strips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Clean voucher printing */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #fff !important;
+  }
+}
